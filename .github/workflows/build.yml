@@ -18,25 +18,22 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Download and extract source
+      - name: Extract fixed source
         run: |
-          curl -L "https://raw.githubusercontent.com/koliakomp2026-rgb/mahoraga-mod/main/mahoraga-wheel-1.21.1-fixed-source.zip" -o source.zip
-          unzip -q source.zip -d source
+          unzip -q mahoraga-source-fixed.zip -d source
 
-      - name: Build
+      - name: Find Gradle project
         run: |
-          chmod +x source/mah/gradlew
+          find source -name gradlew -type f
+
+      - name: Build mod
+        run: |
           cd source/mah
+          chmod +x gradlew
           ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: mahoraga-mod-1.21.1
+          name: mahoraga-mod-1.21.1-fixed
           path: source/mah/build/libs/*.jar
-
-      - name: Upload source project
-        uses: actions/upload-artifact@v4
-        with:
-          name: mahoraga-source-project
-          path: source/mah/
