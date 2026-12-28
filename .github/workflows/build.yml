@@ -34,3 +34,9 @@ jobs:
         with:
           name: mahoraga-mod-1.21.1
           path: source/mah/build/libs/*.jar
+
+      - name: Upload source project
+        uses: actions/upload-artifact@v4
+        with:
+          name: mahoraga-source-project
+          path: source/mah/
