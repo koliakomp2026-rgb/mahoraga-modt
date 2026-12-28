@@ -1,4 +1,3 @@
-
 name: Build Mahoraga Mod
 
 on:
@@ -22,13 +21,9 @@ jobs:
         run: |
           unzip -q mahoraga-source-fixed.zip -d source
 
-      - name: Find Gradle project
-        run: |
-          find source -name gradlew -type f
-
       - name: Build mod
         run: |
-          cd source/mah
+          cd source
           chmod +x gradlew
           ./gradlew build
 
@@ -36,4 +31,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mahoraga-mod-1.21.1-fixed
-          path: source/mah/build/libs/*.jar
+          path: source/build/libs/*.jar
